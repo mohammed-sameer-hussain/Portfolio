@@ -1,0 +1,250 @@
+git status<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mohammed Sameer Hussain | Python Full Stack Developer</title>
+<meta name="claude:search" content="A developer portfolio for a fresher with a left side menu and one panel per section: about, experience, portfolio, education, skills, achievements and contact. Black with light blue accents, with timelines, skill progress bars and placeholder details.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Lato:wght@400;700&display=swap">
+<style>
+/* layout: fixed-width side menu + one scrolling panel per section */
+:root{--bg:#000;--side:#101316;--panel:#111417;--card:#181c21;--chip:#0c0e11;--line:#232a31;--fg:#f1f5f8;--muted:#8e9aa4;--blue:#5ad4ff;color-scheme:dark}
+:root[data-look="light"]{--bg:#e8eef2;--side:#fff;--panel:#fff;--card:#f1f5f8;--chip:#e4ebf0;--line:#d5dee5;--fg:#10181f;--muted:#5b6873;--blue:#0077b6;color-scheme:light}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;color:var(--fg);font:15px/1.7 Lato,system-ui,sans-serif;background:linear-gradient(160deg,transparent 40%,#5ad4ff0a 40% 55%,transparent 55%),var(--bg)}
+a{color:var(--blue);text-decoration:none;overflow-wrap:anywhere}
+button{font:inherit;color:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+h1,h2,h3,.o{font-family:Orbitron,Lato,sans-serif;line-height:1.3;margin:0}
+b.a,.a{color:var(--blue)}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.app{height:100%;display:flex;gap:56px;padding-block:14px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+aside{width:270px;flex:none;background:var(--side);border-radius:12px;display:flex;flex-direction:column;position:relative;transition:width .25s}
+.me{text-align:center;padding:20px 10px 16px;border-bottom:1px solid var(--line)}
+.ava{width:132px;height:132px;margin:0 auto 14px;border:6px solid var(--card);border-radius:20px;position:relative;background:#06151c}
+.ava svg,.ava img{width:100%;height:100%;border-radius:14px;object-fit:cover}
+.ava::after{content:"";position:absolute;right:-8px;bottom:-8px;width:16px;height:16px;border-radius:50%;background:var(--blue);border:3px solid var(--side);box-sizing:content-box}
+.me h1{font-size:19px}
+.me p{margin:4px 0 0;color:var(--muted);font-weight:700}
+nav{flex:1;overflow-y:auto;min-height:0}
+nav a{display:flex;align-items:center;gap:16px;padding:12px 26px;color:var(--muted);font-weight:700;border-bottom:1px solid var(--line);border-right:4px solid transparent}
+nav a:hover{color:var(--fg)}
+nav a[aria-current]{color:var(--blue);background:var(--card);border-right-color:var(--blue)}
+.tools{display:flex;justify-content:space-around;padding:10px}
+.round{background:none;border:0;padding:8px;border-radius:50%;color:var(--muted);display:grid;place-items:center}
+.round:hover{color:var(--blue)}
+#fold{position:absolute;right:-48px;top:84px;background:var(--side)}
+.mini aside{width:76px}
+.mini .me h1,.mini .me p,.mini nav span,.mini .tools{display:none}
+.mini .ava{width:52px;height:52px;border-width:3px;border-radius:12px}
+.mini .ava svg,.mini .ava img{border-radius:9px}
+main{flex:1;min-width:0;background:var(--panel);border-radius:12px;overflow-y:auto;position:relative}
+#full{position:absolute;right:10px;top:10px;z-index:2}
+.full aside{display:none}
+.page{max-width:1150px;margin:0 auto;padding:40px clamp(16px,4vw,50px) 60px}
+.on .page{animation:in .5s ease}
+@keyframes in{from{opacity:.2;transform:translateY(18px)}}
+.title{text-align:center;position:relative;padding-block:12px 34px}
+.title::before{content:"";position:absolute;left:0;top:0;width:86px;height:86px;border-top:2px dashed var(--blue);border-left:2px dashed var(--blue)}
+.title .o{color:var(--muted);font-size:22px}
+.title h2{font-size:clamp(22px,4.4vw,42px)}
+.info{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;margin-top:16px;font-weight:700}
+.info>*{display:flex;gap:8px;align-items:center}
+h3.sec{font-size:clamp(18px,2.6vw,27px);border-left:4px solid var(--blue);padding-left:14px;margin:36px 0 22px}
+.about{display:flex;gap:40px;align-items:center}
+.about>svg{width:260px;flex:none}
+.about div{min-width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:22px}
+.card{background:var(--card);border-radius:12px;padding:24px;min-width:0;transition:transform .2s}
+.card:hover{transform:translateY(-5px)}
+.card h3{font-size:17px}
+.card p{color:var(--muted);margin:10px 0}
+.center{text-align:center}
+.disc{width:104px;height:104px;margin:0 auto 18px;border-radius:50%;background:var(--chip);border:9px solid var(--line);display:grid;place-items:center}
+.disc svg.i{width:40px;height:40px}
+.time{position:relative}
+.item{display:flex;gap:40px;margin-bottom:34px;position:relative}
+.item::before{content:"";position:absolute;left:55px;top:0;bottom:-34px;width:5px;background:var(--line)}
+.item:last-child::before{display:none}
+.logo{width:116px;height:116px;flex:none;border-radius:50%;background:var(--chip);border:8px solid var(--card);display:grid;place-items:center;font-size:26px;color:var(--blue);z-index:1}
+.item .card{flex:1}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.date{background:var(--chip);border-radius:8px;padding:6px 24px;font-weight:700;color:var(--muted);align-self:start}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tags span{background:var(--chip);border-radius:8px;padding:5px 16px;font-size:12px;font-weight:700;text-transform:uppercase}
+.tags span::before{content:"◎ ";color:var(--muted)}
+.slider{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 44px)/3);gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slider>*{scroll-snap-align:start;min-width:0}
+.dots{display:flex;justify-content:center;gap:10px;margin-top:20px}
+.dots button{width:26px;height:8px;border:0;border-radius:4px;background:var(--line);padding:0}
+.dots button.sel{background:var(--blue)}
+.bars{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:22px 30px}
+.skill{display:flex;gap:14px;align-items:center}
+.skill .ic{width:50px;height:50px;flex:none;border-radius:50%;background:var(--card);display:grid;place-items:center;color:var(--blue);font-size:13px}
+.skill>div:last-child{flex:1;min-width:0}
+.skill .head{flex-wrap:nowrap;font-weight:700}
+.bar{height:14px;background:var(--chip);border:1px solid var(--line);padding:2px;margin:3px 0}
+.bar i{display:block;height:100%;background:var(--blue)}
+.on .bar i{animation:grow 1s ease}
+@keyframes grow{from{width:0}}
+small{color:var(--muted);font-weight:700}
+form{display:grid;gap:14px;max-width:640px;margin:0 auto}
+input,textarea{width:100%;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:13px;font:inherit}
+.btn{display:inline-block;background:var(--blue);color:var(--panel);border:0;border-radius:8px;padding:11px 24px;font-weight:700}
+.still *{animation:none!important;transition:none!important}
+@media(max-width:1000px){.slider{grid-auto-columns:calc((100% - 22px)/2)}}
+@media(max-width:800px){
+ html,body{height:auto}
+ .app{flex-direction:column;gap:12px;height:auto}
+ aside,.mini aside{width:auto;min-width:0}
+ .ava,.mini .ava{width:96px;height:96px}
+ .mini .me h1,.mini .me p{display:block}
+ nav{display:flex;overflow-x:auto}
+ nav a{flex:none;padding:10px 14px;gap:8px;border:0;border-bottom:3px solid transparent}
+ nav a[aria-current]{border-bottom-color:var(--blue)}
+ .mini nav span{display:inline}
+ .mini .tools{display:flex}
+ #fold,#full{display:none}
+ main{overflow:visible}
+ .about{flex-direction:column}.about>svg{width:200px}
+ .item{gap:12px}.logo{width:54px;height:54px;border-width:4px;font-size:13px}.item::before{left:25px}
+ .item .card{padding:16px}
+ .slider{grid-auto-columns:100%}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="app" id="app">
+ <aside>
+  <button class="round" id="fold" aria-label="Collapse menu"></button>
+  <div class="me"><div class="ava" id="ava"></div><h1 id="nm"></h1><p id="rl"></p></div>
+  <nav id="nav"></nav>
+  <div class="tools"><button class="round" id="look" aria-label="Light or dark"></button><button class="round" id="motion" aria-label="Animations on or off"></button></div>
+ </aside>
+ <main id="main"><button class="round" id="full" aria-label="Expand"></button><div class="page" id="page"></div></main>
+</div>
+
+<script>
+/* ========== EDIT ONLY THIS BLOCK WITH YOUR DETAILS ========== */
+const ME = {
+  first: "Mohammed Sameer", last: "Hussain",
+  role: "Python Full Stack Developer | AI & Machine Learning",
+  photo: "",
+  college: "HKBK College of Engineering, Bengaluru",
+  email: "mdsameerhussain258@gmail.com",
+  github: "mohammed-sameer-hussain",
+  linkedin: "mohammed-sameer-hussain",
+  leetcode: "",
+  about: [
+    "Python Full Stack Developer focused on building secure web applications, REST APIs, and practical AI/ML solutions using Python, Django, FastAPI, React, and SQL.",
+    "I enjoy developing end-to-end products—from multi-tenant SaaS workflows and backend services to machine-learning pipelines and AI-powered applications.",
+    "I am a 2026 Computer Science graduate from HKBK College of Engineering, Bengaluru, and I am looking for opportunities to contribute, learn, and grow as a software developer."
+  ],
+  interests: [
+    ["code", "Full Stack Development", "Building responsive React interfaces, Python backends, and REST APIs."],
+    ["db", "AI & Machine Learning", "Developing predictive models, retrieval workflows, and AI-assisted applications."],
+    ["cube", "Backend Engineering", "Working with authentication, tenant isolation, background jobs, and databases."]
+  ],
+  experience: [
+    { logo: "DC", title: "Python Full Stack Intern", place: "Destination Career", date: "Aug 2026 ➔ Present",
+      text: "Working as a Python Full Stack Intern, gaining practical experience in Python-based application development and full-stack development workflows.",
+      tags: ["Python", "Full Stack Development"] },
+    { logo: "MT", title: "Data Science Intern", place: "Movidu Technology Pvt. Ltd. · Bengaluru", date: "Jan 2026 ➔ May 2026",
+      text: "Performed credit-risk exploratory data analysis using Python and Pandas; investigated missing values, correlations, and risk patterns. Built and evaluated Logistic Regression and Random Forest models, applying feature engineering, SMOTE, and model tuning. Reported model accuracy above 85% in the internship project.",
+      tags: ["Python", "Pandas", "Scikit-learn", "SMOTE", "Matplotlib", "Seaborn"] }
+  ],
+  projects: [
+    { title: "DeliveryIQ — Food Delivery Time Prediction", text: "Machine-learning application that predicts food delivery time from order and delivery features. Evaluated and tuned a HistGradientBoosting model; recorded MAE 2.6971 during cross-validation. Dataset work includes leakage checks and model evaluation.", tags: ["Python", "Pandas", "Scikit-learn", "Machine Learning"], link: "https://github.com/mohammed-sameer-hussain/DeliveryIQ-Food-Delivery-Time-Prediction" },
+    { title: "SaaSFlow — Enterprise Multi-Tenant SaaS Platform", text: "Full-stack SaaS platform with organization-level tenant isolation, JWT access/refresh authentication, role-based access control, invitations, project/task workflows, audit logs, analytics, CSV export, and Stripe Checkout webhook verification.", tags: ["Django REST Framework", "React", "JWT", "RBAC", "Stripe", "SQL"], link: "https://github.com/mohammed-sameer-hussain/SaaSFlow-Enterprise-Multi-Tenant-SaaS-Management-Platform" },
+    { title: "AI Career Copilot", text: "AI-assisted career workflow for resume parsing, job matching, skill-gap identification, tailored application content, application tracking, and interview preparation. Uses asynchronous task processing with retry handling.", tags: ["Python", "Celery", "Redis", "TF-IDF", "Cosine Similarity"], link: "https://github.com/mohammed-sameer-hussain/AI-Career-CoPilot-" },
+    { title: "ResolveOps AI — Customer Support Operations", text: "AI customer-support operations platform with agent workflows, safe/idempotent refund handling, execution guardrails, trajectory evaluation, and single-agent versus multi-agent benchmarking.", tags: ["React", "FastAPI", "LangGraph", "OpenRouter"], link: "https://github.com/mohammed-sameer-hussain/ResolveOps-ai-platform" },
+    { title: "Credit Risk Intelligence & Decision Analytics", text: "Data science internship project focused on credit-risk analysis, data preparation, exploratory analysis, feature engineering, and classification model evaluation.", tags: ["Python", "Pandas", "Scikit-learn", "Data Analysis"], link: "https://github.com/mohammed-sameer-hussain/Credit-Risk-Intelligence-and-Decision-Analytics" },
+    { title: "AI Research Assistant Pro", text: "Research assistant application designed to work with uploaded PDFs using retrieval-augmented generation, with supporting tools for calculations, web research, weather, and knowledge lookup.", tags: ["Python", "Streamlit", "LangChain", "RAG", "ChromaDB"], link: "https://github.com/mohammed-sameer-hussain?tab=repositories" }
+  ],
+  education: [
+    { logo: "BE", title: "B.E. — Computer Science and Engineering", place: "HKBK College of Engineering, Bengaluru", date: "2022 ➔ 2026", text: "CGPA: 8.1", tags: ["Computer Science", "Engineering"] }
+  ],
+  services: [
+    ["code", "Frontend Development", "React, JavaScript, HTML, CSS, and responsive interfaces."],
+    ["db", "Backend & APIs", "Python, Django REST Framework, FastAPI, SQL, and authentication."],
+    ["cube", "AI & Machine Learning", "Scikit-learn, model evaluation, RAG, and AI workflows."],
+    ["window", "Application Development", "End-to-end web applications and integration workflows."]
+  ],
+  skills: {
+    "Programming & Frontend": [["Python", 88, "Primary language"], ["JavaScript", 70, "Frontend development"], ["React", 75, "Frontend development"], ["HTML / CSS", 82, "Web fundamentals"]],
+    "Backend & Databases": [["Django / DRF", 82, "Backend development"], ["FastAPI", 78, "API development"], ["SQL", 75, "Database querying"], ["PostgreSQL", 70, "Relational database"]],
+    "AI, ML & Tools": [["Scikit-learn", 78, "Machine learning"], ["Pandas", 82, "Data analysis"], ["LangChain / LangGraph", 70, "AI application workflows"], ["Git / GitHub", 78, "Version control"], ["Celery / Redis", 68, "Background processing"]]
+  },
+  achievements: [
+    ["Machine Learning Project", "Built and tuned a food-delivery time prediction model; cross-validation MAE recorded at 2.6971."],
+    ["Final-Year Research Paper", "Co-authored research on cloud surveillance using AWS, IoT, and YOLOv8-based detection."]
+  ]
+};
+/* ========== END OF DETAILS ========== */
+
+const P = {
+  card:"M3 5h18v14H3zM7 10h3M7 14h3M14 10h3M14 14h3", bag:"M3 8h18v12H3zM9 8V4h6v4", folder:"M3 6h6l2 3h10v11H3z",
+  cap:"M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5", tool:"M4 4l16 16M20 4L4 20M4 4l4 1M20 4l-4 1", award:"M12 3a6 6 0 100 12 6 6 0 000-12zM9 14l-2 7 5-3 5 3-2-7",
+  pen:"M4 20h16M5 16l10-11 4 4L9 19H5z", code:"M8 7l-5 5 5 5M16 7l5 5-5 5", db:"M4 6c0-4 16-4 16 0s-16 4-16 0v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0",
+  window:"M3 4h18v16H3zM3 9h18M12 9v11", phone:"M7 2h10v20H7zM11 18h2", moon:"M20 14A8 8 0 1110 4a7 7 0 0010 10z", wand:"M4 20L16 8M17 3v4M15 5h4M8 3v3M20 12v3",
+  left:"M15 6l-6 6 6 6", full:"M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5", cube:"M12 3l5 3v5l-5 3-5-3V6zM7 11l-5 3v5l5 3 5-3v-5M17 11l5 3v5l-5 3-5-3",
+  mail:"M3 5h18v14H3zM3 6l9 7 9-7"
+};
+const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+const $ = id => document.getElementById(id);
+const tags = t => `<div class="tags">${t.map(x => `<span>${x}</span>`).join("")}</div>`;
+const title = (small, a, b) => `<div class="title"><div class="o">${ic("cube")} ${small}</div><h2>${a} <span class="a">${b}</span></h2></div>`;
+const head = (a, b) => `<h3 class="sec"><span class="a">${a}</span> ${b}</h3>`;
+const timeline = list => `<div class="time">${list.map(e => `<div class="item"><div class="logo o">${e.logo}</div><article class="card"><div class="head"><div><h3>${e.title}</h3><small>${e.place}</small></div><div class="date">${e.date}</div></div><p style="color:var(--fg)">${e.text}</p>${tags(e.tags)}</article></div>`).join("")}</div>`;
+const boxes = list => list.map(([i, t, d]) => `<div class="card center"><div class="disc">${ic(i)}</div><h3><span class="a">${t.split(" ")[0]}</span> ${t.split(" ").slice(1).join(" ")}</h3><p>${d}</p></div>`).join("");
+const monitor = `<svg viewBox="0 0 200 165" aria-hidden="true"><rect x="5" y="5" width="190" height="125" rx="4" fill="#0b0f12" stroke="#9fb3c0" stroke-width="7"/><g stroke="#5ad4ff" stroke-width="7"><path d="M32 35h18M56 35h68M38 50h18M62 50h36M44 65h86M44 80h86M38 95h20M32 108h18"/></g><path d="M85 134h30v18H85zM75 152h50v8H75z" fill="#9fb3c0"/></svg>`;
+const mail = `<a href="mailto:${ME.email}">${ME.email}</a>`;
+
+const PAGES = {
+  about: ["card", "About me", () => `<div class="title"><div class="o">${ic("cube")} Hello...</div><h2>I'm <span class="a">${ME.first} ${ME.last}!</span></h2>
+    <div class="info"><span>${ic("cap")}${ME.college}</span><span>${ic("mail")}${mail}</span><span>GitHub <a href="https://github.com/${ME.github}" target="_blank" rel="noopener">@${ME.github}</a></span><span>LinkedIn <a href="https://linkedin.com/in/${ME.linkedin}" target="_blank" rel="noopener">@${ME.linkedin}</a></span>${ME.leetcode ? `<span>LeetCode <a href="https://leetcode.com/u/${ME.leetcode}" target="_blank" rel="noopener">@${ME.leetcode}</a></span>` : ""}</div></div>
+    ${head("A little bit", "about me...")}<div class="about">${monitor}<div>${ME.about.map(t => `<p>${t}</p>`).join("")}</div></div>
+    ${head("My skills", "&amp; interests")}<div class="grid">${boxes(ME.interests)}</div>`],
+  experience: ["bag", "Experience", () => title("Summary of my", "Work", "Experience") + timeline(ME.experience)],
+  portfolio: ["folder", "Portfolio", () => title("Browse my", "Recent", "Projects") + `<div class="grid">${ME.projects.map(p => `<article class="card"><h3>${p.title}</h3><p>${p.text}</p>${tags(p.tags)}${p.link ? `<p><a href="${p.link}" target="_blank" rel="noopener">View project ➔</a></p>` : ""}</article>`).join("")}</div>`],
+  education: ["cap", "Education", () => title("My", "Academic", "Journey") + timeline(ME.education)],
+  skills: ["tool", "Skills", () => title("Explore", "My", "Skill Set") + `<div class="slider" id="slider">${boxes(ME.services)}</div><div class="dots" id="dots"></div>` +
+    Object.entries(ME.skills).map(([g, l]) => `<h3 class="sec">${g}</h3><div class="bars">${l.map(([n, v, y]) => `<div class="skill"><div class="ic o">${n.slice(0, 2)}</div><div><div class="head"><span>${n}</span><small>${v}%</small></div><div class="bar"><i style="width:${v}%"></i></div><small>${y}</small></div></div>`).join("")}</div>`).join("")],
+  achievements: ["award", "Achievements", () => title("Proud of", "My", "Achievements") + `<div class="grid">${ME.achievements.map(([t, d]) => `<div class="card center"><div class="disc">${ic("award")}</div><h3>${t}</h3><p>${d}</p></div>`).join("")}</div>`],
+  contact: ["pen", "Contact", () => title("Get in", "Contact", "Me") + `<form id="form"><input id="fn" placeholder="Your name" aria-label="Your name" required><input id="fs" placeholder="Subject" aria-label="Subject" required><textarea id="fm" rows="6" placeholder="Message" aria-label="Message" required></textarea><div><button class="btn">Send message</button></div><p>If your mail app does not open, write to ${mail}</p></form>`]
+};
+
+$("nm").innerHTML = `${ME.first} <span class="a">${ME.last}</span>`;
+$("rl").textContent = ME.role;
+$("ava").innerHTML = ME.photo ? `<img src="${ME.photo}" alt="${ME.first}">` : `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M24 30h52v36H24zM14 72h72" stroke="#5ad4ff" stroke-width="3" fill="none"/><text x="50" y="52" text-anchor="middle" font-size="11" fill="#5ad4ff" font-family="monospace">&lt;/&gt;</text></svg>`;
+$("nav").innerHTML = Object.entries(PAGES).map(([k, [i, label]]) => `<a href="#${k}">${ic(i)}<span>${label}</span></a>`).join("");
+$("fold").innerHTML = ic("left"); $("full").innerHTML = ic("full"); $("look").innerHTML = ic("moon"); $("motion").innerHTML = ic("wand");
+
+const app = $("app"), root = document.documentElement;
+function show() {
+  const key = PAGES[location.hash.slice(1)] ? location.hash.slice(1) : "about";
+  $("page").innerHTML = PAGES[key][2]();
+  document.querySelectorAll("#nav a").forEach(a => a.hash === "#" + key ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  const m = $("main"); m.scrollTop = 0; m.classList.remove("on"); void m.offsetWidth; m.classList.add("on");
+  if (key === "skills") slider();
+  if (key === "contact") $("form").onsubmit = e => { e.preventDefault(); location.href = `mailto:${ME.email}?subject=${encodeURIComponent($("fs").value)}&body=${encodeURIComponent($("fm").value + "\n\n" + $("fn").value)}`; };
+}
+function slider() {
+  const s = $("slider"), d = $("dots"), cards = [...s.children];
+  cards.forEach((c, i) => { const b = document.createElement("button"); b.ariaLabel = "Card " + (i + 1); b.onclick = () => s.scrollTo({ left: c.offsetLeft - cards[0].offsetLeft, behavior: "smooth" }); d.append(b); });
+  const mark = () => { const end = s.scrollLeft >= s.scrollWidth - s.clientWidth - 5, i = end && s.scrollLeft > 0 ? cards.length - 1 : Math.round(s.scrollLeft / (cards[0].offsetWidth + 22)); [...d.children].forEach((b, n) => b.classList.toggle("sel", n === i)); };
+  s.onscroll = mark; mark();
+}
+$("fold").onclick = () => app.classList.toggle("mini");
+$("full").onclick = () => app.classList.toggle("full");
+$("look").onclick = () => root.dataset.look = root.dataset.look === "light" ? "" : "light";
+$("motion").onclick = () => app.classList.toggle("still");
+addEventListener("hashchange", show);
+show();
+</script>
+</body>
+</html>
