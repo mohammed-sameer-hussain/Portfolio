@@ -1,10 +1,10 @@
-git status<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mohammed Sameer Hussain | Python Full Stack Developer</title>
-<meta name="claude:search" content="A developer portfolio for a fresher with a left side menu and one panel per section: about, experience, portfolio, education, skills, achievements and contact. Black with light blue accents, with timelines, skill progress bars and placeholder details.">
+<meta name="claude:search" content="A developer portfolio for a fresher with a left side menu and one panel per section: about, experience, portfolio, education, skills, achievements and contact. Black with light blue accents, with an animated intro, project filters, timelines and skill bars.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Lato:wght@400;700&display=swap">
 <style>
@@ -94,6 +94,79 @@ form{display:grid;gap:14px;max-width:640px;margin:0 auto}
 input,textarea{width:100%;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:13px;font:inherit}
 .btn{display:inline-block;background:var(--blue);color:var(--panel);border:0;border-radius:8px;padding:11px 24px;font-weight:700}
 .still *{animation:none!important;transition:none!important}
+
+/* ===== animation and interaction layer ===== */
+[hidden]{display:none!important}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+main,aside{background:color-mix(in srgb,var(--side) 86%,transparent)}
+#intro{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-content:center;justify-items:center;gap:18px;padding:24px;text-align:center;cursor:pointer;transition:opacity .5s,transform .5s}
+#intro.out{opacity:0;transform:scale(1.08);pointer-events:none}
+#intro .mono{font:700 14px ui-monospace,monospace;color:var(--blue);min-height:1.7em}
+#intro h2{font-size:clamp(24px,6vw,52px);display:flex;flex-wrap:wrap;justify-content:center;column-gap:.5em}
+#intro h2 span{display:inline-block;white-space:nowrap}
+#intro h2 i{display:inline-block;font-style:normal;animation:drop .6s backwards cubic-bezier(.2,1.6,.4,1)}
+@keyframes drop{from{opacity:0;transform:translateY(-40px) rotate(-12deg)}}
+#intro .load{width:min(260px,70vw);height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+#intro .load b{display:block;height:100%;background:var(--blue);animation:fill 2.3s linear both}
+@keyframes fill{from{width:0}}
+#progress{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:3px;width:100%;background:var(--blue);transform-origin:left;transform:scaleX(0);z-index:20}
+.fab{position:fixed;right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));width:44px;height:44px;border-radius:50%;border:0;background:var(--blue);color:var(--bg);font-weight:700;font-size:20px;z-index:15;box-shadow:0 6px 24px #0007}
+.typed{color:var(--blue);font-weight:700;font-size:clamp(15px,2.2vw,21px);min-height:1.7em;margin-top:8px}
+.typed::after{content:"|";animation:blink .8s steps(1) infinite;margin-left:2px}
+@keyframes blink{50%{opacity:0}}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px}
+.ghost{background:none;color:var(--blue);border:1px solid var(--blue);border-radius:8px;padding:10px 22px;font-weight:700}
+.btn,.ghost,.chip{transition:transform .2s,box-shadow .2s}
+.btn:hover,.ghost:hover,.chip:hover{transform:translateY(-2px);box-shadow:0 6px 18px #5ad4ff40}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}
+.stats button{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 6px;min-width:0}
+.stats button:hover{border-color:var(--blue)}
+.stats b{display:block;font:800 clamp(22px,4vw,34px) Orbitron,sans-serif;color:var(--blue)}
+.card{position:relative;transition:transform .15s,box-shadow .2s;border:1px solid var(--line)}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),#5ad4ff22,transparent 70%)}
+.card:hover{box-shadow:0 14px 34px #0006}
+.card:hover::after{opacity:1}
+.ava{animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-7px)}}
+.about>svg g path{stroke-dasharray:100;animation:draw 2s ease both}
+@keyframes draw{from{stroke-dashoffset:100}}
+nav a{transition:color .2s,background .2s,padding .2s}
+@media(min-width:801px){.app:not(.mini) nav a:hover{padding-left:34px}}
+.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:14px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:30px;padding:6px 18px;font-weight:700}
+.chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+#q{display:block;max-width:420px;margin:0 auto 24px}
+#none{text-align:center;color:var(--muted)}
+.proj{cursor:pointer;display:flex;flex-direction:column}
+.proj>p:first-of-type{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.proj .foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:auto;padding-top:18px}
+.proj .ghost{padding:5px 16px}
+dialog{width:min(620px,calc(100% - 32px));max-height:85vh;background:var(--panel);color:var(--fg);border:1px solid var(--blue);border-radius:16px;padding:28px}
+dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}
+dialog[open]{animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+.next{display:flex;justify-content:center;margin-top:44px}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));translate:-50% 0;background:var(--blue);color:var(--bg);font-weight:700;padding:10px 20px;border-radius:8px;z-index:30}
+.still #intro{display:none}
+
+/* ===== buddy avatar ===== */
+.hello{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
+#buddy{width:118px;height:118px;padding:0;border:0;background:none;border-radius:50%;flex:none}
+#buddy svg{width:100%;height:100%;overflow:visible}
+#buddy .body{animation:float 3.5s ease-in-out infinite}
+#buddy .hand{transform-origin:96px 92px;animation:wave 3s ease-in-out infinite}
+@keyframes wave{0%,55%,100%{transform:rotate(0)}65%,85%{transform:rotate(22deg)}75%{transform:rotate(-8deg)}}
+#buddy .eyes{transform-box:fill-box;transform-origin:center;animation:wink 4s infinite}
+@keyframes wink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+#buddy .ring{transform-origin:60px 60px;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#buddy .shades,:root[data-look="light"] #buddy .eyes{display:none}
+:root[data-look="light"] #buddy .shades{display:inline}
+#buddy.jump{animation:jump .6s ease}
+@keyframes jump{40%{transform:translateY(-18px) rotate(-8deg) scale(1.08)}}
+#say{position:relative;background:var(--card);border:1px solid var(--blue);border-radius:14px;padding:8px 14px;font:700 14px/1.5 Lato,sans-serif;color:var(--fg);max-width:230px;min-height:2.6em;text-align:left}
+#say::before{content:"";position:absolute;left:-7px;top:50%;width:12px;height:12px;margin-top:-6px;background:var(--card);border-left:1px solid var(--blue);border-bottom:1px solid var(--blue);transform:rotate(45deg)}
+@media(max-width:800px){#say::before{display:none}}
 @media(max-width:1000px){.slider{grid-auto-columns:calc((100% - 22px)/2)}}
 @media(max-width:800px){
  html,body{height:auto}
@@ -158,12 +231,12 @@ const ME = {
       tags: ["Python", "Pandas", "Scikit-learn", "SMOTE", "Matplotlib", "Seaborn"] }
   ],
   projects: [
-    { title: "DeliveryIQ — Food Delivery Time Prediction", text: "Machine-learning application that predicts food delivery time from order and delivery features. Evaluated and tuned a HistGradientBoosting model; recorded MAE 2.6971 during cross-validation. Dataset work includes leakage checks and model evaluation.", tags: ["Python", "Pandas", "Scikit-learn", "Machine Learning"], link: "https://github.com/mohammed-sameer-hussain/DeliveryIQ-Food-Delivery-Time-Prediction" },
-    { title: "SaaSFlow — Enterprise Multi-Tenant SaaS Platform", text: "Full-stack SaaS platform with organization-level tenant isolation, JWT access/refresh authentication, role-based access control, invitations, project/task workflows, audit logs, analytics, CSV export, and Stripe Checkout webhook verification.", tags: ["Django REST Framework", "React", "JWT", "RBAC", "Stripe", "SQL"], link: "https://github.com/mohammed-sameer-hussain/SaaSFlow-Enterprise-Multi-Tenant-SaaS-Management-Platform" },
-    { title: "AI Career Copilot", text: "AI-assisted career workflow for resume parsing, job matching, skill-gap identification, tailored application content, application tracking, and interview preparation. Uses asynchronous task processing with retry handling.", tags: ["Python", "Celery", "Redis", "TF-IDF", "Cosine Similarity"], link: "https://github.com/mohammed-sameer-hussain/AI-Career-CoPilot-" },
-    { title: "ResolveOps AI — Customer Support Operations", text: "AI customer-support operations platform with agent workflows, safe/idempotent refund handling, execution guardrails, trajectory evaluation, and single-agent versus multi-agent benchmarking.", tags: ["React", "FastAPI", "LangGraph", "OpenRouter"], link: "https://github.com/mohammed-sameer-hussain/ResolveOps-ai-platform" },
-    { title: "Credit Risk Intelligence & Decision Analytics", text: "Data science internship project focused on credit-risk analysis, data preparation, exploratory analysis, feature engineering, and classification model evaluation.", tags: ["Python", "Pandas", "Scikit-learn", "Data Analysis"], link: "https://github.com/mohammed-sameer-hussain/Credit-Risk-Intelligence-and-Decision-Analytics" },
-    { title: "AI Research Assistant Pro", text: "Research assistant application designed to work with uploaded PDFs using retrieval-augmented generation, with supporting tools for calculations, web research, weather, and knowledge lookup.", tags: ["Python", "Streamlit", "LangChain", "RAG", "ChromaDB"], link: "https://github.com/mohammed-sameer-hussain?tab=repositories" }
+    { cats: ["AI / ML"], title: "DeliveryIQ — Food Delivery Time Prediction", text: "Machine-learning application that predicts food delivery time from order and delivery features. Evaluated and tuned a HistGradientBoosting model; recorded MAE 2.6971 during cross-validation. Dataset work includes leakage checks and model evaluation.", tags: ["Python", "Pandas", "Scikit-learn", "Machine Learning"], link: "https://github.com/mohammed-sameer-hussain/DeliveryIQ-Food-Delivery-Time-Prediction" },
+    { cats: ["Full stack"], title: "SaaSFlow — Enterprise Multi-Tenant SaaS Platform", text: "Full-stack SaaS platform with organization-level tenant isolation, JWT access/refresh authentication, role-based access control, invitations, project/task workflows, audit logs, analytics, CSV export, and Stripe Checkout webhook verification.", tags: ["Django REST Framework", "React", "JWT", "RBAC", "Stripe", "SQL"], link: "https://github.com/mohammed-sameer-hussain/SaaSFlow-Enterprise-Multi-Tenant-SaaS-Management-Platform" },
+    { cats: ["AI / ML"], title: "AI Career Copilot", text: "AI-assisted career workflow for resume parsing, job matching, skill-gap identification, tailored application content, application tracking, and interview preparation. Uses asynchronous task processing with retry handling.", tags: ["Python", "Celery", "Redis", "TF-IDF", "Cosine Similarity"], link: "https://github.com/mohammed-sameer-hussain/AI-Career-CoPilot-" },
+    { cats: ["AI / ML", "Full stack"], title: "ResolveOps AI — Customer Support Operations", text: "AI customer-support operations platform with agent workflows, safe/idempotent refund handling, execution guardrails, trajectory evaluation, and single-agent versus multi-agent benchmarking.", tags: ["React", "FastAPI", "LangGraph", "OpenRouter"], link: "https://github.com/mohammed-sameer-hussain/ResolveOps-ai-platform" },
+    { cats: ["Data"], title: "Credit Risk Intelligence & Decision Analytics", text: "Data science internship project focused on credit-risk analysis, data preparation, exploratory analysis, feature engineering, and classification model evaluation.", tags: ["Python", "Pandas", "Scikit-learn", "Data Analysis"], link: "https://github.com/mohammed-sameer-hussain/Credit-Risk-Intelligence-and-Decision-Analytics" },
+    { cats: ["AI / ML"], title: "AI Research Assistant Pro", text: "Research assistant application designed to work with uploaded PDFs using retrieval-augmented generation, with supporting tools for calculations, web research, weather, and knowledge lookup.", tags: ["Python", "Streamlit", "LangChain", "RAG", "ChromaDB"], link: "https://github.com/mohammed-sameer-hussain?tab=repositories" }
   ],
   education: [
     { logo: "BE", title: "B.E. — Computer Science and Engineering", place: "HKBK College of Engineering, Bengaluru", date: "2022 ➔ 2026", text: "CGPA: 8.1", tags: ["Computer Science", "Engineering"] }
@@ -232,6 +305,7 @@ function show() {
   const m = $("main"); m.scrollTop = 0; m.classList.remove("on"); void m.offsetWidth; m.classList.add("on");
   if (key === "skills") slider();
   if (key === "contact") $("form").onsubmit = e => { e.preventDefault(); location.href = `mailto:${ME.email}?subject=${encodeURIComponent($("fs").value)}&body=${encodeURIComponent($("fm").value + "\n\n" + $("fn").value)}`; };
+  enhance(key);
 }
 function slider() {
   const s = $("slider"), d = $("dots"), cards = [...s.children];
@@ -239,12 +313,242 @@ function slider() {
   const mark = () => { const end = s.scrollLeft >= s.scrollWidth - s.clientWidth - 5, i = end && s.scrollLeft > 0 ? cards.length - 1 : Math.round(s.scrollLeft / (cards[0].offsetWidth + 22)); [...d.children].forEach((b, n) => b.classList.toggle("sel", n === i)); };
   s.onscroll = mark; mark();
 }
+
+/* ========== ANIMATION & INTERACTION ========== */
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const calm = () => reduced.matches || app.classList.contains("still");
+const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+const save = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+const load = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+document.body.insertAdjacentHTML("beforeend", `<canvas id="bg" aria-hidden="true"></canvas><div id="progress"></div><button class="fab" id="up" aria-label="Back to top" hidden>↑</button><div id="toast" role="status" hidden></div><dialog id="modal"></dialog>`);
+
+/* opening animation */
+let introTimers = [];
+function intro() {
+  if (calm()) return;
+  $("intro")?.remove(); introTimers.forEach(clearTimeout); introTimers = [];
+  let n = 0;
+  const name = `${ME.first} ${ME.last}`.split(" ").map(w => `<span>${[...w].map(c => `<i style="animation-delay:${.25 + n++ * .045}s">${c}</i>`).join("")}</span>`).join("");
+  document.body.insertAdjacentHTML("beforeend", `<div id="intro"><div class="mono" id="boot"></div><h2 aria-label="${ME.first} ${ME.last}">${name}</h2><div class="load"><b></b></div><small>Click or press any key to skip</small></div>`);
+  const el = $("intro"), line = "> python portfolio.py --run";
+  [...line].forEach((c, i) => introTimers.push(setTimeout(() => $("boot") && ($("boot").textContent += c), i * 35)));
+  const done = () => { el.classList.add("out"); removeEventListener("keydown", done); introTimers.push(setTimeout(() => { el.remove(); reveal(); }, 500)); };
+  el.onclick = done; addEventListener("keydown", done);
+  introTimers.push(setTimeout(done, 2500));
+}
+
+/* entrance on scroll: content stays visible if animation is off */
+let watcher;
+function reveal() {
+  watcher?.disconnect();
+  if (calm() || !("IntersectionObserver" in window)) return;
+  let order = 0, frame;
+  watcher = new IntersectionObserver(list => list.forEach(x => {
+    if (!x.isIntersecting) return;
+    watcher.unobserve(x.target);
+    x.target.animate([{ opacity: 0, transform: "translateY(36px) scale(.96)" }, { opacity: 1, transform: "none" }], { duration: 600, delay: order++ * 90, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" });
+    x.target.querySelectorAll(".bar i").forEach(b => b.animate([{ width: 0 }, { width: b.style.width }], { duration: 1100, easing: "ease-out" }));
+    x.target.querySelectorAll("[data-n]").forEach(count);
+    cancelAnimationFrame(frame); frame = requestAnimationFrame(() => order = 0);
+  }));
+  document.querySelectorAll("#page .card,#page .skill,#page h3.sec,#page .stats button,#page .logo,#page form>*").forEach(e => watcher.observe(e));
+}
+function count(el) {
+  const end = +el.dataset.n, dec = +el.dataset.d || 0, unit = el.dataset.u || "", t0 = performance.now();
+  const step = t => { const p = Math.min(1, Math.max(0, (t - t0) / 1200)); el.textContent = (end * (1 - (1 - p) ** 3)).toFixed(dec) + unit; if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+
+/* rotating job titles */
+let typer;
+function type() {
+  clearTimeout(typer);
+  const el = $("typed"); if (!el) return;
+  const words = ["Python Full Stack Developer", "REST API Builder", "AI & Machine Learning Enthusiast", "React + Django Developer"];
+  if (calm()) { el.textContent = words[0]; return; }
+  let w = 0, c = 0, back = false;
+  (function tick() {
+    c += back ? -1 : 1; el.textContent = words[w].slice(0, c);
+    let wait = back ? 35 : 75;
+    if (c === words[w].length) { back = true; wait = 1500; }
+    else if (c === 0) { back = false; w = (w + 1) % words.length; }
+    typer = setTimeout(tick, wait);
+  })();
+}
+
+function toast(text) { const t = $("toast"); t.textContent = text; t.hidden = false; clearTimeout(t.timer); t.timer = setTimeout(() => t.hidden = true, 2200); }
+function copyMail() { navigator.clipboard?.writeText(ME.email).then(() => toast("Email copied"), () => toast(ME.email)) ?? toast(ME.email); }
+
+function projects() {
+  const grid = document.querySelector("#page .grid"), cards = [...grid.children];
+  const cats = ["All", ...new Set(ME.projects.flatMap(p => p.cats))];
+  grid.insertAdjacentHTML("beforebegin", `<div class="filters">${cats.map((c, i) => `<button class="chip" aria-pressed="${!i}">${c}</button>`).join("")}</div><input id="q" type="search" placeholder="Search by name or technology" aria-label="Search projects">`);
+  grid.insertAdjacentHTML("afterend", `<p id="none" hidden>No projects match. Try another word or choose All.</p>`);
+  let cat = "All";
+  const apply = () => {
+    const q = $("q").value.trim().toLowerCase(); let seen = 0;
+    cards.forEach((card, i) => {
+      const p = ME.projects[i], ok = (cat === "All" || p.cats.includes(cat)) && (p.title + p.text + p.tags.join(" ")).toLowerCase().includes(q);
+      card.hidden = !ok;
+      if (ok) { if (!calm()) card.animate([{ opacity: 0, transform: "scale(.9)" }, { opacity: 1, transform: "none" }], { duration: 350, delay: seen * 60, fill: "backwards" }); seen++; }
+    });
+    $("none").hidden = seen > 0;
+  };
+  document.querySelectorAll(".chip").forEach(b => b.onclick = () => { cat = b.textContent; document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x === b)); apply(); });
+  $("q").oninput = apply;
+  cards.forEach((card, i) => {
+    const p = ME.projects[i];
+    card.classList.add("proj");
+    const link = card.querySelector("a")?.parentElement; link?.remove();
+    card.insertAdjacentHTML("beforeend", `<div class="foot"><button class="ghost">Details</button>${p.link ? `<a href="${p.link}" target="_blank" rel="noopener">View project ➔</a>` : ""}</div>`);
+    card.onclick = e => {
+      if (e.target.closest("a")) return;
+      $("modal").innerHTML = `<h3>${p.title}</h3><p>${p.text}</p>${tags(p.tags)}<div class="cta">${p.link ? `<a class="btn" href="${p.link}" target="_blank" rel="noopener">Open on GitHub</a>` : ""}<form method="dialog"><button class="ghost">Close</button></form></div>`;
+      $("modal").showModal();
+    };
+  });
+}
+
+
+/* buddy avatar: eyes follow the pointer, click for a new line */
+const BUDDY = `<svg viewBox="0 0 120 120" aria-hidden="true">
+<circle class="ring" cx="60" cy="60" r="57" fill="none" stroke="#5ad4ff" stroke-width="2" stroke-dasharray="4 10"/>
+<circle cx="60" cy="60" r="50" fill="#0d2a38"/>
+<g class="body">
+<path d="M28 108c2-22 16-30 32-30s30 8 32 30c-18 9-46 9-64 0z" fill="#1d6f92"/>
+<path d="M53 70h14v12q-7 6-14 0z" fill="#b97f56"/>
+<ellipse cx="60" cy="52" rx="24" ry="27" fill="#c98f66"/>
+<path d="M35 52C30 22 52 16 66 20c16 1 24 14 19 33-3-10-7-15-12-18-9 7-25 8-34 5-2 3-3 7-4 12z" fill="#17120f"/>
+<path d="M37 57c2 17 12 24 23 24s21-7 23-24c-5 10-11 9-23 9s-18 1-23-9z" fill="#241a15"/>
+<path d="M51 68q9 7 18 0" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+<g class="eyes"><circle cx="50" cy="51" r="5" fill="#fff"/><circle cx="70" cy="51" r="5" fill="#fff"/><g class="pupils" fill="#111"><circle cx="50" cy="51" r="2.6"/><circle cx="70" cy="51" r="2.6"/></g></g>
+<g class="shades"><path d="M40 46h18v8q-9 6-18 0zM62 46h18v8q-9 6-18 0z" fill="#111"/><path d="M58 48h4" stroke="#111" stroke-width="2"/></g>
+<g fill="none" stroke="#5ad4ff" stroke-width="2"><rect x="41" y="43" width="17" height="15" rx="5"/><rect x="62" y="43" width="17" height="15" rx="5"/><path d="M58 49h4"/></g>
+<path d="M34 52c0-40 52-40 52 0" fill="none" stroke="#5ad4ff" stroke-width="4"/><rect x="30" y="46" width="8" height="16" rx="4" fill="#5ad4ff"/><rect x="82" y="46" width="8" height="16" rx="4" fill="#5ad4ff"/>
+<path d="M36 90h48v24H36z" fill="#8fa3b0"/><text x="60" y="106" text-anchor="middle" font-size="11" font-family="monospace" fill="#06151c">&lt;/&gt;</text>
+</g>
+<g class="hand"><path d="M90 96q14-6 14-24" fill="none" stroke="#1d6f92" stroke-width="10" stroke-linecap="round"/><circle cx="104" cy="68" r="8" fill="#c98f66"/></g>
+</svg>`;
+let turn = 0;
+function buddy() {
+  const o = $("page").querySelector(".title .o");
+  o.classList.add("hello");
+  o.insertAdjacentHTML("afterbegin", `<button id="buddy" aria-label="Avatar: click to hear more">${BUDDY}</button>`);
+  o.insertAdjacentHTML("beforeend", `<span id="say" aria-live="polite"></span>`);
+  const h = new Date().getHours();
+  const lines = [
+    `Good ${h < 12 ? "morning" : h < 17 ? "afternoon" : "evening"}! Click me.`,
+    "I build backends with Django and FastAPI.",
+    `${ME.projects.length} projects are waiting in Portfolio.`,
+    "I also work with AI and machine learning.",
+    "Switch to light mode and watch my eyes.",
+    "Hiring? The Contact page is one click away."
+  ];
+  $("say").textContent = lines[turn % lines.length];
+  $("buddy").onclick = () => {
+    const b = $("buddy"); b.classList.remove("jump"); void b.offsetWidth; if (!calm()) b.classList.add("jump");
+    $("say").textContent = lines[++turn % lines.length];
+  };
+}
+addEventListener("pointermove", e => {
+  const p = document.querySelector("#buddy .pupils"); if (!p || calm()) return;
+  const r = $("buddy").getBoundingClientRect(), dx = e.clientX - r.left - r.width / 2, dy = e.clientY - r.top - r.height / 2, d = Math.hypot(dx, dy) || 1;
+  p.setAttribute("transform", `translate(${dx / d * 2.2} ${dy / d * 2.2})`);
+});
+function enhance(key) {
+  const page = $("page"), keys = Object.keys(PAGES);
+  if ($("modal").open) $("modal").close();
+  if (key === "about") {
+    buddy();
+    page.querySelector(".title h2").insertAdjacentHTML("afterend", `<div class="typed" id="typed"></div>`);
+    page.querySelector(".info").insertAdjacentHTML("afterend", `<div class="cta"><a class="btn" href="#portfolio">See my projects</a><a class="ghost" href="#contact">Contact me</a></div>
+      <div class="stats">${[["portfolio", ME.projects.length, 0, "Projects"], ["experience", ME.experience.length, 0, "Internships"], ["education", 8.1, 1, "CGPA"]].map(([to, n, d, l]) => `<button data-go="${to}"><b data-n="${n}" data-d="${d}">${n}</b>${l}</button>`).join("")}</div>`);
+    page.querySelectorAll("[data-go]").forEach(b => b.onclick = () => location.hash = b.dataset.go);
+  }
+  if (key === "portfolio") projects();
+  if (key === "skills") page.querySelectorAll(".skill .head small").forEach(e => { e.dataset.n = parseInt(e.textContent); e.dataset.u = "%"; });
+  if (key === "contact") {
+    $("form").insertAdjacentHTML("beforeend", `<div><button type="button" class="ghost" id="copy">Copy email address</button></div>`);
+    $("copy").onclick = copyMail;
+  }
+  const nextKey = keys[(keys.indexOf(key) + 1) % keys.length];
+  page.insertAdjacentHTML("beforeend", `<div class="next"><a class="ghost" href="#${nextKey}">Next: ${PAGES[nextKey][1]} ➔</a></div>`);
+  if (!$("intro")) reveal();
+  type(); progress();
+}
+
+/* scroll progress and back to top (panel on desktop, window on phones) */
+function progress() {
+  const m = $("main"), inner = m.scrollHeight > m.clientHeight + 2 && getComputedStyle(m).overflowY !== "visible";
+  const el = inner ? m : document.documentElement, max = el.scrollHeight - el.clientHeight;
+  $("progress").style.transform = `scaleX(${max > 0 ? el.scrollTop / max : 0})`;
+  $("up").hidden = el.scrollTop < 300;
+}
+$("main").addEventListener("scroll", progress); addEventListener("scroll", progress);
+$("up").onclick = () => { const o = { top: 0, behavior: calm() ? "auto" : "smooth" }; $("main").scrollTo(o); scrollTo(o); };
+
+/* left / right arrow keys move between sections */
+addEventListener("keydown", e => {
+  if (!["ArrowLeft", "ArrowRight"].includes(e.key) || e.altKey || e.ctrlKey || e.metaKey || $("intro") || $("modal").open || e.target.closest("input,textarea,#slider")) return;
+  const keys = Object.keys(PAGES), i = Math.max(0, keys.indexOf(location.hash.slice(1)));
+  location.hash = keys[(i + (e.key === "ArrowRight" ? 1 : -1) + keys.length) % keys.length];
+});
+$("modal").onclick = e => { if (e.target === $("modal")) $("modal").close(); };
+
+/* cards tilt and glow under the cursor */
+if (fine) {
+  let last;
+  const reset = () => { if (last) last.style.transform = ""; last = null; };
+  $("page").addEventListener("pointermove", e => {
+    const c = e.target.closest(".card");
+    if (c !== last) reset();
+    if (!c || calm()) return;
+    const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    c.style.setProperty("--mx", x * 100 + "%"); c.style.setProperty("--my", y * 100 + "%");
+    const k = c.closest(".item") ? 2 : 7;
+    c.style.transform = `perspective(900px) rotateX(${(.5 - y) * k}deg) rotateY(${(x - .5) * k}deg) translateY(-4px)`;
+    last = c;
+  });
+  $("page").addEventListener("pointerleave", reset);
+}
+
+/* moving network background that reacts to the pointer */
+const cv = $("bg"), cx = cv.getContext("2d"), mouse = { x: -999, y: -999 };
+let dots = [], raf;
+function size() {
+  cv.width = innerWidth; cv.height = innerHeight;
+  dots = Array.from({ length: Math.min(90, Math.round(innerWidth * innerHeight / 16000)) }, () => ({ x: Math.random() * cv.width, y: Math.random() * cv.height, vx: (Math.random() - .5) * .5, vy: (Math.random() - .5) * .5 }));
+  draw();
+}
+function draw() {
+  cancelAnimationFrame(raf);
+  cx.clearRect(0, 0, cv.width, cv.height);
+  cx.fillStyle = cx.strokeStyle = getComputedStyle(root).getPropertyValue("--blue").trim();
+  dots.forEach((d, i) => {
+    if (!calm()) { d.x = (d.x + d.vx + cv.width) % cv.width; d.y = (d.y + d.vy + cv.height) % cv.height; }
+    cx.globalAlpha = .6; cx.beginPath(); cx.arc(d.x, d.y, 1.8, 0, 7); cx.fill();
+    for (const o of [...dots.slice(i + 1), mouse]) {
+      const dist = Math.hypot(d.x - o.x, d.y - o.y);
+      if (dist < 130) { cx.globalAlpha = (1 - dist / 130) * .45; cx.beginPath(); cx.moveTo(d.x, d.y); cx.lineTo(o.x, o.y); cx.stroke(); }
+    }
+  });
+  if (!calm()) raf = requestAnimationFrame(draw);
+}
+addEventListener("resize", size);
+addEventListener("pointermove", e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+
 $("fold").onclick = () => app.classList.toggle("mini");
 $("full").onclick = () => app.classList.toggle("full");
-$("look").onclick = () => root.dataset.look = root.dataset.look === "light" ? "" : "light";
-$("motion").onclick = () => app.classList.toggle("still");
+$("look").onclick = () => { root.dataset.look = root.dataset.look === "light" ? "" : "light"; save("look", root.dataset.look); draw(); };
+$("motion").onclick = () => { const off = app.classList.toggle("still"); save("motion", off ? "off" : "on"); draw(); type(); if (off) { watcher?.disconnect(); document.getAnimations().forEach(a => a.cancel()); } toast(off ? "Animations off" : "Animations on"); };
+document.querySelector(".tools").insertAdjacentHTML("beforeend", `<button class="round" id="replay" aria-label="Replay intro" title="Replay intro">▶</button>`);
+$("replay").onclick = () => calm() ? toast("Turn animations on first") : intro();
 addEventListener("hashchange", show);
+if (load("look") === "light") root.dataset.look = "light";
+if (load("motion") === "off") app.classList.add("still");
 show();
+size();
+intro();
 </script>
 </body>
 </html>
